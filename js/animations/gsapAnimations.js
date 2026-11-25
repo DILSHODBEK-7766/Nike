@@ -1,7 +1,22 @@
 
 export function gsapAnimations() {
 
+    // ScrollTrigger VA ScrollSmoother pluginlarini registratsiya qilish!!!
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
+    // HEADER QISMINI GSAP YORDAMIDA STICKY HOLATGA KELTIRISH!!!
+
+    // ScrollTrigger.create(
+    //     {
+    //         trigger: ".header",
+    //         start: "top top",
+    //         end: "max",
+    //         pin: true,
+    //         pinSpacing: false,
+    //     }
+    // );
+
+    // ScrollSmootherni ishlash prinsiplarini yaratdik!!!
 
     ScrollSmoother.create(
         {
@@ -9,36 +24,37 @@ export function gsapAnimations() {
             content: "#smooth-content",
             smooth: 1.2,
             effects: true,
-            smoothTouch: 0.1
+            smoothTouch: 0.1,
         },
     );
 
     // HEADER!!!
 
+    // DEFAULTS QIYMATLAR TUSHUNARLI timeline ichida ishlashi kerak bo'lgan umumiy kodlar: "gsap.timeline" esa bir nechta elementlarni ketma-ket ishlashini taminlab beruvchi rolida.
     const tl = gsap.timeline(
         { 
             defaults: { 
                 duration: 1, 
                 ease: "power2.out", 
-            } 
+            }
         }
     );
 
     tl.from(".navbar__content-logo", 
         {
-            y: -50,
+            y: -100,
             opacity: 0,
         }
     );
     
     tl.from(".navbar__content-block-list a", 
         {
-            y: -50,
+            y: -100,
             opacity: 0,
-            stagger: .1,
+            stagger: 0.1,
         },
 
-        "-=0.8"
+        "-=0.9"
     );
 
     // HEADER!!!
@@ -53,7 +69,7 @@ export function gsapAnimations() {
             duration: 1.5,
         },
 
-        "-=0.5",
+        "-=0.9",
     );
 
     tl.from(".nike__content p", 
@@ -62,7 +78,7 @@ export function gsapAnimations() {
             opacity: 0,
         },
 
-        "-=1"
+        "-=0.9"
     );
 
     tl.from(".nike__img img", 
@@ -73,7 +89,7 @@ export function gsapAnimations() {
             ease: "back.out(1.1)",
         },
 
-        "-=1"
+        "-=0.9"
     );
     // SECTION HERO!!!
     // ==========================
@@ -83,14 +99,14 @@ export function gsapAnimations() {
     const shoesTl = gsap.timeline(
         {
             defaults: {
-                duration: 0.8,
+                duration: 1.5,
                 ease: "power3.out"
             },
 
             scrollTrigger: {
                 trigger: ".shoes",
                 start: "top bottom",
-                end: "center center",
+                end: "bottom center",
                 scrub: true,
             }
         }
@@ -99,16 +115,13 @@ export function gsapAnimations() {
     shoesTl.from(".shoes__parent-review", 
         {
             x: -200,
-            duration: 1.5,
         }
     )
 
     shoesTl.from(".shoes__sneaker", 
         {
             x: 200,
-            opacity: 0,
-            stagger: "0.2",
-            duration: 1.5,
+            stagger: 0.2,
         },
 
         "<"
@@ -121,32 +134,35 @@ export function gsapAnimations() {
 
     const footerTl = gsap.timeline(
         {
-        
             defaults: {
+                opacity: 0,
+                stagger: 0.1,
+                duration: 0.6,
+                ease: "power2.out",
+                scrub: 1,
+            },
+
+            scrollTrigger: {
                 trigger: ".footer",
-                start: "top 90%",
-                end: "bottom bottom",
-                scrub: true,
+                start: "top 80%",
+                toggleActions: "play none none reverse",
             }
-
         }
     );
 
-    footerTl.from(".footer__parent-form", 
+    
+    footerTl.from(".footer__parent-form > *", 
         {
-            y: 50,
-            opacity: 0,
+            y: 30,   
         }
     );
 
-    footerTl.from(".footer__parent-list ul", 
+    footerTl.from(".footer__parent-list ul li a", 
         {
-            y: 50,
-            opacity: 0,
-            stagger: "0.2",
+            x: 30,
         },
 
-        "<0.2"
+        "-=0.4"
     );
 
     // FOOTER!!!
