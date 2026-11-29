@@ -4,28 +4,29 @@ export function gsapAnimations() {
     // ScrollTrigger VA ScrollSmoother pluginlarini registratsiya qilish!!!
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
-    // HEADER QISMINI GSAP YORDAMIDA STICKY HOLATGA KELTIRISH!!!
-
-    // ScrollTrigger.create(
-    //     {
-    //         trigger: ".header",
-    //         start: "top top",
-    //         end: "max",
-    //         pin: true,
-    //         pinSpacing: false,
-    //     }
-    // );
+    // HEADER GSAP STICKY!!!
+    ScrollTrigger.create(
+        {
+            trigger: ".header", // header ni harakatga kelishini kutib turadi, gsap ishlashi uchun unga nishon kerak!!!
+            start: "top top",
+            end: "max", // sahifaning so'ngigacha sticky holatda bo'lsin!!!
+            pin: true, // sticky kodining gsap versiyasi, triggerda bergan qismimizni qotirib qo'yishni true qiladi!!!
+            pinSpacing: false, // pin qilingan elementning orqasida bo'sh joy qoldirmaslik uchun!!! byDefault true holatda bo'ladi!!!
+        }
+    );
+    // HEADER GSAP STICKY!!!
+    // ===========================
 
 
     // ScrollSmootherni ishlash prinsiplarini yaratdik!!!
 
     ScrollSmoother.create(
         {
-            wrapper: "#smooth-wrapper",
-            content: "#smooth-content",
-            smooth: 1.2,
-            effects: true,
-            smoothTouch: 0.1,
+            wrapper: "#smooth-wrapper", // ekran oynasi!!!
+            content: "#smooth-content", // ekran ichidagi butun saytimiz!!!
+            smooth: 1.2, // notbook uchun!!!
+            effects: true, // parallax (data-speed, data-lag...) kodlari ishlashiga ruxsat berish!!!
+            smoothTouch: 0.1, // mobile uchun!!!
         },
     );
 
@@ -134,22 +135,23 @@ export function gsapAnimations() {
                     scrub: true,
                 }
             }
-        )
+        );
 
         shoesTl.from(".shoes__parent-review",
             {
                 x: -200,
             }
-        )
+        );
 
         shoesTl.from(".shoes__sneaker",
             {
-                x: 200,
+                x: 100,
                 stagger: 0.2,
+                opacity: 0,
             },
 
-            "<"
-        )
+            "<" // Oldingi animatsiya bilan ROPPA-ROSA BIR VAQTDA boshla!!!
+        );
         // SECTION SHOES!!!
         // ========================
 
@@ -239,7 +241,7 @@ export function gsapAnimations() {
         );
 
         // HEADER!!!
-        // =======================
+        // ==========================
 
 
         // SECTION HERO!!!
@@ -280,46 +282,39 @@ export function gsapAnimations() {
 
 
         // SECTION SHOES!!!
-        const shoesTl = gsap.timeline(
+        
+        gsap.from(".shoes__parent-review", 
             {
-                defaults: {
-                    duration: 1.5,
-                    ease: "power3.out"
+                scrollTrigger: {
+                    trigger: ".shoes__parent-review",
+                    start: "top bottom",
+                    toggleActions: "play none none reverse",
                 },
 
-                // shoes sectionimiz scroll bo'lganda ishlashi!!!
+                y: 100,
+                scale:  0.9,
+                duration: 1,
+                ease: "power3.out",
+            }
+        );
+
+        gsap.from(".shoes__sneaker", 
+            {
                 scrollTrigger: {
-                    trigger: ".shoes",
+                    trigger: ".shoes__parent-child",
+                    start: "top 90%",
+                    toggleActions: "play none none reverse",
+                },
 
-                    // start yoki end bo'lishidan qat'iy nazar: 1-qiymat: element uchun, 2-qiymat: ekran uchun 
-
-                    // top uchun ta'rif: Elementning eng tepasi (top) — ekranning eng pastiga (bottom) tegishi bilan animatsiya boshlanadi. 
-                    start: "top bottom",
-
-                    // bottom uchun ta'rif: elementning eng pasti (bottom) skroll qilinganda ekranning qoq o‘rtasiga (center) yetib kelganida animatsiya tugaydi.
-                    end: "bottom center",
-
-                    // scrub bu scroll bo'lganda elementlarning harakatga kelishi,
-                    // soniya berib qo'ysak scroll toxtagandan keyin ishlashi nazarda tutiladi!!!
-                    scrub: true,
-                }
-            }
-        )
-
-        shoesTl.from(".shoes__parent-review",
-            {
                 y: 100,
-            }
-        )
-
-        shoesTl.from(".shoes__sneaker",
-            {
-                y: 100,
-                stagger: 0.2,
+                opacity: 0,
+                stagger: 0.15,
+                duration: 1,
+                ease: "back.out(1.2)",
             },
 
-            "<"
-        )
+        );
+
         // SECTION SHOES!!!
         // ========================
 

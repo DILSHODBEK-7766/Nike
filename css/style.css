@@ -255,7 +255,9 @@ header{
     text-align: center;
     gap: 10px;
     border: 2px solid transparent;
-    transition: border var(--ease-normal);
+    position: relative;
+    top: 0;
+    transition: all var(--ease-normal);
 }
 
 /* SHOES SWIPE FOR JS!!! */
@@ -263,7 +265,7 @@ header{
 .shoes__sneaker.active {
     border: 2px solid var(--color-hover);
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transform: translateY(-7px);
+    top: -7px;
 }
 
 /* SHOES SWIPE FOR JS!!! */
@@ -271,7 +273,6 @@ header{
 
 .shoes__sneaker:hover {
     cursor: pointer;
-    transform: translateY(-7px);
 }
 
 .shoes__sneaker-img {
