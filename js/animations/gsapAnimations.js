@@ -4,6 +4,19 @@ export function gsapAnimations() {
     // ScrollTrigger VA ScrollSmoother pluginlarini registratsiya qilish!!!
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
+
+    // ScrollSmootherni ishlash prinsiplarini yaratdik!!!
+    ScrollSmoother.create(
+        {
+            wrapper: "#smooth-wrapper", // ekran oynasi!!!
+            content: "#smooth-content", // ekran ichidagi butun saytimiz!!!
+            smooth: 1.2, // notbook uchun!!!
+            effects: true, // parallax (data-speed, data-lag...) kodlari ishlashiga ruxsat berish!!!
+            smoothTouch: 0.1, // mobile uchun!!!
+        },
+    );
+    
+
     // HEADER GSAP STICKY!!!
     ScrollTrigger.create(
         {
@@ -16,19 +29,6 @@ export function gsapAnimations() {
     );
     // HEADER GSAP STICKY!!!
     // ===========================
-
-
-    // ScrollSmootherni ishlash prinsiplarini yaratdik!!!
-
-    ScrollSmoother.create(
-        {
-            wrapper: "#smooth-wrapper", // ekran oynasi!!!
-            content: "#smooth-content", // ekran ichidagi butun saytimiz!!!
-            smooth: 1.2, // notbook uchun!!!
-            effects: true, // parallax (data-speed, data-lag...) kodlari ishlashiga ruxsat berish!!!
-            smoothTouch: 0.1, // mobile uchun!!!
-        },
-    );
 
 
     // Media uchun gsap.matchMedia!!!
