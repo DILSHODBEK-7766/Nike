@@ -22,16 +22,19 @@
 /* MY ROOTS STARTING!!! */
 
 :root{
-    /* COLORS!!!! */
-    --color-bg: #322E41; 
-
-    --color-primary: #FFFFFF;
     
-    --color-hover: #D47300;
+    /* GLOBAL STYLES!!! */
+
+    /* GLOBAL COLOR!!! */
+    --color-accent: #D47300; /* URG'U: hover border shadow */
 
     --color-muted: #9B9B9B;
-    /* COLORS!!!! */
-    /* ======================== */
+
+    --bg-body-main: #EBEBEB;
+
+    --text-body-main: #000000;
+    /* GLOBAL COLOR!!! */
+    /* ============================ */
 
     /* RADIUS!!! */
     --radius-md: 6px;
@@ -42,7 +45,7 @@
     --linear-fast: .2s linear;
      
     --linear-normal: .3s linear;
-
+    
     --linear-slow: .4s linear;
 
     --ease-fast: .2s ease-in-out;
@@ -52,7 +55,56 @@
     --ease-slow: .4s ease-in-out;
     /* TRANSITIONS!!! */
     /* ======================== */
+
+    /* GLOBAL STYLES!!! */
+    /* =================================== */
+
+    
+    /* HEADER COLORS!!! */
+    --bg-header: #322E41;            /* navbar, sidebar background!!! */
+
+    --bg-header-scrolled: #3c3750;   /* sticky background!!! */
+
+    --bg-header-hover: #FFFFFF; /* link-hover!!! */
+
+    --text-header: #FFFFFF;          /* navbar, sidebar ichidagi yozuv va ikonkalar!!! */
+
+    --bg-sidebar-overlay: rgba(0, 0, 0, 0.638); /* sidebar overlay color!!! */
+    /* HEADER COLORS!!! */
+    /* ============================== */
 }
 
 /* MY ROOTS ENDING!!! */
 /* ================================ */
+
+/* DARK MODE COLORS!!! */
+body.darkMode {
+
+    /* GLOBAL DARK COLOR!!! */
+    --color-accent: #634CBE;
+
+    --color-muted: #B4B4B4;
+
+    --bg-body-main: #121212;
+
+    --text-body-main: #FFFFFF;
+    /* GLOBAL DARK COLOR!!! */
+    /* ============================== */
+
+    
+    /* HEADER DARK COLORS !!! */
+    --bg-header: #1C1A24;      
+
+    --bg-header-scrolled: #151422;
+
+    --bg-header-hover: #3C2882; /* link-hover!!! */
+
+    --text-header: #FFFFFF;       
+
+    --bg-sidebar-overlay: rgba(0, 0, 0, 0.8);
+    /* HEADER DARK COLORS !!! */
+    /* ============================== */
+    
+}
+/* DARK MODE COLORS!!! */
+/* ==================================== */

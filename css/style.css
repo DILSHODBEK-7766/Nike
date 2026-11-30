@@ -14,6 +14,16 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+body {
+    background-color: var(--bg-body-main);
+    color: var(--text-body-main);
+}
+
+/* 2. Rejim almashganda silliq o'tishi kerak bo'lgan hamma katta qutilar */
+body, .navbar__content-block, .sideBarOverlay {
+    transition: background-color var(--e-normal), color var(--e-normal);
+}
+
 .container {
     max-width: 1300px;
     margin: 0 auto;
@@ -34,7 +44,7 @@ header{
 /* NAVBAR START!!! */
 
 .navbar {
-    background: var(--color-bg);
+    background: var(--bg-header);
     transition: background var(--linear-normal), box-shadow var(--linear-normal);
     backdrop-filter: blur(2px);
 }
@@ -42,7 +52,7 @@ header{
 
 /* STYLE FOR stickyBar!!! */
 .navbar.scrolled{
-    background: #3c3750;
+    background: var(--bg-header-scrolled);
     box-shadow: 0 4px 20px rgba(0, 0, 0, .5);
 }
 /* STYLE FOR stickyBar!!! */
@@ -66,7 +76,7 @@ header{
 
 .navbar__content-logo-icon i {
     display: none;
-    color: var(--color-primary);
+    color: var(--text-header);
     font-size: 25px;
     cursor: pointer;
 }
@@ -82,15 +92,15 @@ header{
 
 .navbar__content-block-list a {
     background: transparent;
-    color: var(--color-primary);
+    color: var(--text-header);
     padding: 0 15px;
     height: 100%;
     transition: color var(--linear-normal), background-color var(--linear-normal);
 }
 
 .navbar__content-block-list a:hover {
-    color: var(--color-hover);
-    background: var(--color-primary);
+    color: var(--text-header);
+    background: var(--bg-header-hover);
 }
 
 /* NAVBAR END!!! */
@@ -131,7 +141,7 @@ header{
 
 .dark-bg {
     background-image: url(../img/hero-dark-bg.png);
-    opacity: 0;
+    opacity: 1;
 }
 
 .nike__img{
@@ -168,11 +178,12 @@ header{
 }
 
 .nike__content p{
-    color: var(--color-primary);
+    color: var(--color-muted);
 }
 
 .nike__content p span {
     font-weight: 700;
+    color: var(--color-primary);
 }
 
 /* NIKE SNEAKERS 3D ANIMATION!!!  */
