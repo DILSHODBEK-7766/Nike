@@ -61,17 +61,58 @@
 
     
     /* HEADER COLORS!!! */
-    --bg-header: #322E41;            /* navbar, sidebar background!!! */
+    --bg-header: #322E41; /* navbar, sidebar background!!! */
 
-    --bg-header-scrolled: #3c3750;   /* sticky background!!! */
+    --bg-header-scrolled: #3c3750; /* sticky background!!! */
 
     --bg-header-hover: #FFFFFF; /* link-hover!!! */
 
-    --text-header: #FFFFFF;          /* navbar, sidebar ichidagi yozuv va ikonkalar!!! */
+    --text-header: #FFFFFF; /* navbar, sidebar ichidagi yozuv va ikonkalar!!! */
+
+    --bg-header-accent: #D47300;
+
+    --text-header-hover: #D47300; /*  ikonkalar bgsi!!! */
 
     --bg-sidebar-overlay: rgba(0, 0, 0, 0.638); /* sidebar overlay color!!! */
     /* HEADER COLORS!!! */
     /* ============================== */
+
+
+    /* MAIN LIGHT COLORS!!! */
+
+    /* SECTION HERO!!! */
+
+    --text-hero-main: #FFFFFF; /* H1 !!!! */
+    --text-hero-sub: #B4B4B4; /* P !!!! */
+
+    /* SECTION HERO!!! */
+    /* ============================== */
+
+    /* SECTION SHOES!!! */
+
+    --bg-shoes-section: #EBEBEB;
+    --bg-shoes-card: #FFFFFF;
+
+    --text-shoes-title: #000000;
+
+    /* SECTION SHOES!!! */
+    /* ================================ */
+
+    /* MAIN LIGHT COLORS!!! */
+    /* =================================== */
+
+
+    /* FOOTER LIGHT COLOR!!! */
+
+    --bg-footer: #322E41;
+    --text-footer: #FFFFFF;
+    --bg-footer-input: #FFFFFF;
+    --text-footer-input: #000000;
+    --btn-footer: #544294;
+    --btn-footer-hover: #43337a;
+
+    /* FOOTER LIGHT COLOR!!! */
+    /* =================================== */
 }
 
 /* MY ROOTS ENDING!!! */
@@ -93,17 +134,57 @@ body.darkMode {
 
     
     /* HEADER DARK COLORS !!! */
-    --bg-header: #1C1A24;      
+    --bg-header: #1C1A24;
 
     --bg-header-scrolled: #151422;
 
     --bg-header-hover: #3C2882; /* link-hover!!! */
 
-    --text-header: #FFFFFF;       
+    --bg-header-accent: #FFFFFF;
+
+    --text-header: #FFFFFF;
+    
+    --text-header-hover: #FFFFFF; /* link */
 
     --bg-sidebar-overlay: rgba(0, 0, 0, 0.8);
     /* HEADER DARK COLORS !!! */
     /* ============================== */
+
+
+    /* MAIN DARK COLORS!!! */
+
+    /* SECTION HERO!!! */
+
+    --text-hero-main: #FFFFFF; /* H1 !!!! */
+    --text-hero-sub: #B4B4B4; /* P !!!! */
+
+    /* SECTION HERO!!! */
+    /* ============================== */
+
+    /* SECTION SHOES!!! */
+
+    --bg-shoes-section: #121212;
+    --bg-shoes-card: #22202D;
+
+    --text-shoes-title: #FFFFFF;
+
+    /* SECTION SHOES!!! */
+    /* ================================ */
+
+    /* MAIN DARK COLORS!!! */
+    /* =================================== */
+
+    /* FOOTER DARK COLOR!!! */
+
+    --bg-footer: #1C1A24;
+    --text-footer: #FFFFFF;
+    --bg-footer-input: #22202D;
+    --text-footer-input: #FFFFFF;
+    --btn-footer: #544294;
+    --btn-footer-hover: #43337a;
+
+    /* FOOTER DARK COLOR!!! */
+    /* =================================== */
     
 }
 /* DARK MODE COLORS!!! */

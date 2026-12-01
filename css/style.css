@@ -21,7 +21,7 @@ body {
 
 /* 2. Rejim almashganda silliq o'tishi kerak bo'lgan hamma katta qutilar */
 body, .navbar__content-block, .sideBarOverlay {
-    transition: background-color var(--e-normal), color var(--e-normal);
+    transition: background-color var(--ease-normal), color var(--ease-normal);
 }
 
 .container {
@@ -99,8 +99,8 @@ header{
 }
 
 .navbar__content-block-list a:hover {
-    color: var(--text-header);
     background: var(--bg-header-hover);
+    color: var(--text-header-hover);
 }
 
 /* NAVBAR END!!! */
@@ -110,7 +110,6 @@ header{
 /* =============================== */
 
 
-/* =============================== */
 /* MAIN STARTING!!!                */
 /* =============================== */
 
@@ -136,12 +135,22 @@ header{
 
 .light-bg {
     background-image: url(../img/hero_bg.svg);
-    opacity: 1;
+    opacity: 1; /* boshlang'ich holat!!! */
 }
 
 .dark-bg {
     background-image: url(../img/hero-dark-bg.png);
-    opacity: 1;
+    opacity: 0; /* boshlang'ich holat!!! */
+}
+
+/* DIQQAT: Shu qatorlar orqali fonlar silliq almashadi! */
+
+body.darkMode .light-bg {
+    opacity: 0; /* Qora rejim yoqilganda Oq fon o'chadi */
+}
+
+body.darkMode .dark-bg {
+    opacity: 1; /* Qora rejim yoqilganda Qora fon yonadi */
 }
 
 .nike__img{
@@ -173,17 +182,17 @@ header{
 }
 
 .nike__content h1 {
-    color: var(--color-primary);
+    color: var(--text-hero-main);
     font-size: 50px;
 }
 
 .nike__content p{
-    color: var(--color-muted);
+    color: var(--text-hero-sub);
 }
 
 .nike__content p span {
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--text-hero-main);
 }
 
 /* NIKE SNEAKERS 3D ANIMATION!!!  */
@@ -212,7 +221,7 @@ header{
 
 /* SHOES SECTION!!! */
 .shoes {
-    background: #EBEBEB;
+    background: var(--bg-shoes-section);
 }
 
 .shoes__parent {
@@ -226,7 +235,7 @@ header{
 
 /* Chap tomondagi katta blok (Review) */
 .shoes__parent-review {
-    background: var(--color-primary);
+    background: var(--bg-shoes-card);
     padding: 15px;
     border-radius: var(--radius-md);
     transition: opacity var(--ease-normal);
@@ -264,10 +273,11 @@ header{
 .shoes__parent-review-text h1 {
     font-size: 22px;
     margin: 10px 0;
+    color: var(--text-shoes-title);
 }
 
 .shoes__parent-review-text p {
-    opacity: .4;
+    color: var(--color-muted);
 }
 
 
@@ -279,7 +289,7 @@ header{
 }
 
 .shoes__sneaker {
-    background: var(--color-primary);
+    background: var(--bg-shoes-card);
     padding: 15px; 
     border-radius: var(--radius-md);
     align-items: center;
@@ -294,7 +304,7 @@ header{
 /* SHOES SWIPE FOR JS!!! */
 
 .shoes__sneaker.active {
-    border: 2px solid var(--color-hover);
+    border: 2px solid var(--color-accent);
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     top: -7px;
 }
@@ -309,7 +319,7 @@ header{
 .shoes__sneaker-img {
     width: 100px;
     height: 100px;
-    border: 3px solid #B8B8B8;
+    border: 3px solid var(--color-muted);
     overflow: hidden;
     border-radius: 50%;
 }
@@ -322,10 +332,11 @@ header{
 
 .shoes__sneaker-text h2{
     font-size: 22px;
+    color: var(--text-shoes-title);
 }
 
 .shoes__sneaker-text p{
-    opacity: .4;
+    color: var(--color-muted);
 }
 
 /* SHOES SECTION END!!! */
@@ -337,7 +348,7 @@ header{
 /* =========================== */
 
 .footer {
-    background: var(--color-bg);
+    background: var(--bg-footer);
     padding-top: 40px;
     padding-bottom: 60px;
 }
@@ -368,8 +379,9 @@ header{
 /* Input va Textarea ichki bo'shliqlari */
 .footer__parent-form input,
 .footer__parent-form textarea {
+    background-color: var(--bg-footer-input);
+    color: var(--text-footer-input);
     padding: 8px 12px;
-
     /* fontni alohida berib qo'yish yaxshiroq, eshitmaslik ehtimoli bor!!! */
     font-family: inherit;
 }
@@ -383,7 +395,7 @@ header{
 /* FOCUS holati: Foydalanuvchi yozish uchun bosganda!!! */
 .footer__parent-form input:focus,
 .footer__parent-form textarea:focus {
-    border: 2px solid var(--color-hover);
+    border: 2px solid var(--color-accent);
 }
 
 /* Balandliklarni to'g'irlash */
@@ -394,14 +406,14 @@ header{
 /* Tugmani qalinroq va bosishga qulay qilish */
 .footer__parent-form button {
     padding: 8px 0; /* Balandligi avtomatik inputlarga moslashadi */
-    background: #544294;
-    color: var(--color-primary);
+    background: var(--btn-footer);
+    color: var(--text-footer);
     cursor: pointer;
 }
 
 /* Tugma ustiga borganda */
 .footer__parent-form button:hover {
-    background: #43337a; /* Faqat qora soya emas, foni ham ozgina to'qroq bo'lishi dizaynni boyitadi */
+    background: var(--btn-footer-hover); /* Faqat qora soya emas, foni ham ozgina to'qroq bo'lishi dizaynni boyitadi */
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
@@ -416,11 +428,11 @@ header{
 .footer__parent-list ul li a {
     display: block;
     padding: 8px 20px;
-    color: var(--color-primary);
+    color: var(--text-footer);
     font-size: 18px;
     transition: color var(--linear-normal);
 }
 
 .footer__parent-list ul li a:hover {
-    color: var(--color-hover);
+    color: var(--color-accent);
 }
